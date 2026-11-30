@@ -264,54 +264,58 @@ describe('adding', () => {
    * assertion that could not see that. An exact payload fails when a field stops being
    * sent AND when one is sent that nobody filled in.
    */
-  it('writes every field the contract accepts', async () => {
-    const create = creating()
-    const { user } = await opened('customer', { create })
+  it(
+    'writes every field the contract accepts',
+    async () => {
+      const create = creating()
+      const { user } = await opened('customer', { create })
 
-    /* Short values on purpose. Each of these is a claim about WHICH KEY a box lands in
-     * and every character is a separate act(), so prose here buys nothing and spends
-     * the test's clock — this one already types sixteen fields. */
-    await user.type(screen.getByLabelText('Name'), 'Bharat Steel')
-    await user.type(screen.getByLabelText('Legal name'), 'BS Pvt Ltd')
-    await user.type(screen.getByLabelText('Registration number'), '33AABCC1234D1ZI')
-    await user.selectOptions(screen.getByLabelText('State or region'), '33')
-    await user.selectOptions(screen.getByLabelText('Country'), 'in')
-    await user.click(screen.getByLabelText(/We buy from them/))
-    await user.type(screen.getByLabelText('Payment terms (days)'), '30')
-    await user.type(screen.getByLabelText('Credit limit'), '1000')
-    await user.type(screen.getByLabelText('Address'), '14 Salai')
-    await user.type(screen.getByLabelText('Address, continued'), 'Tey')
-    await user.type(screen.getByLabelText('City'), 'Chennai')
-    await user.type(screen.getByLabelText('Postal code'), '600018')
-    await user.type(screen.getByLabelText('Email'), 'a@b.example')
-    await user.type(screen.getByLabelText('Phone'), '+9144')
-    await user.type(screen.getByLabelText('Notes'), 'Cheque')
+      /* Short values on purpose. Each of these is a claim about WHICH KEY a box lands in
+       * and every character is a separate act(), so prose here buys nothing and spends
+       * the test's clock — this one already types sixteen fields. */
+      await user.type(screen.getByLabelText('Name'), 'Bharat Steel')
+      await user.type(screen.getByLabelText('Legal name'), 'BS Pvt Ltd')
+      await user.type(screen.getByLabelText('Registration number'), '33AABCC1234D1ZI')
+      await user.selectOptions(screen.getByLabelText('State or region'), '33')
+      await user.selectOptions(screen.getByLabelText('Country'), 'in')
+      await user.click(screen.getByLabelText(/We buy from them/))
+      await user.type(screen.getByLabelText('Payment terms (days)'), '30')
+      await user.type(screen.getByLabelText('Credit limit'), '1000')
+      await user.type(screen.getByLabelText('Address'), '14 Salai')
+      await user.type(screen.getByLabelText('Address, continued'), 'Tey')
+      await user.type(screen.getByLabelText('City'), 'Chennai')
+      await user.type(screen.getByLabelText('Postal code'), '600018')
+      await user.type(screen.getByLabelText('Email'), 'a@b.example')
+      await user.type(screen.getByLabelText('Phone'), '+9144')
+      await user.type(screen.getByLabelText('Notes'), 'Cheque')
 
-    await user.click(screen.getByRole('button', { name: /^Add (customer|vendor|party)$/ }))
+      await user.click(screen.getByRole('button', { name: /^Add (customer|vendor|party)$/ }))
 
-    await waitFor(() => {
-      expect(create).toHaveBeenCalledWith({
-        name: 'Bharat Steel',
-        legalName: 'BS Pvt Ltd',
-        registrationNumber: '33AABCC1234D1ZI',
-        jurisdictionCode: '33',
-        countryCode: 'in',
-        isCustomer: true,
-        isVendor: true,
-        addressLine1: '14 Salai',
-        addressLine2: 'Tey',
-        city: 'Chennai',
-        postalCode: '600018',
-        email: 'a@b.example',
-        phone: '+9144',
-        paymentTermsDays: 30,
-        creditLimit: '1000',
-        notes: 'Cheque',
+      await waitFor(() => {
+        expect(create).toHaveBeenCalledWith({
+          name: 'Bharat Steel',
+          legalName: 'BS Pvt Ltd',
+          registrationNumber: '33AABCC1234D1ZI',
+          jurisdictionCode: '33',
+          countryCode: 'in',
+          isCustomer: true,
+          isVendor: true,
+          addressLine1: '14 Salai',
+          addressLine2: 'Tey',
+          city: 'Chennai',
+          postalCode: '600018',
+          email: 'a@b.example',
+          phone: '+9144',
+          paymentTermsDays: 30,
+          creditLimit: '1000',
+          notes: 'Cheque',
+        })
       })
-    })
-  } /* Sixteen fields is a lot of keystrokes and the default five seconds is close enough
-   * to what this costs on a loaded machine to fail on the load rather than on the code.
-   * A test that goes red for a reason nobody can reproduce gets deleted. */, 20_000)
+    } /* Sixteen fields is a lot of keystrokes and the default five seconds is close enough
+     * to what this costs on a loaded machine to fail on the load rather than on the code.
+     * A test that goes red for a reason nobody can reproduce gets deleted. */,
+    20_000,
+  )
 
   /*
    * THE STATE THAT DECIDES THE TAX. Asserted on what crossed and not on the picker,
