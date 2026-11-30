@@ -96,5 +96,13 @@
     "vite": "7.3.8",
     "vitest": "5.1.2"
   },
-  "author": "The Coffer contributors <abinauv@users.noreply.github.com>"
+  "author": "The Coffer contributors <abinauv@users.noreply.github.com>",
+  "overrides": {
+    "app-builder-lib": {
+      "minimatch": "^11.0.1"
+    },
+    "@electron/universal": {
+      "minimatch": "^11.0.1"
+    }
+  }
 }
