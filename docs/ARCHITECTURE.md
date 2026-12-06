@@ -50,16 +50,6 @@ deliberately, not incidentally.
 **Deliberately absent:** no ORM, no state-management library in main, no CSS framework
 in the renderer beyond tokens, no cloud SDKs, no telemetry.
 
-**One `overrides` entry, and when to delete it.** `package.json` forces `minimatch` to
-`^11.0.1` inside `app-builder-lib` and `@electron/universal`. Both shipped 9.x and 10.x,
-which GHSA-g3hv-75wg-m249 reports for a glob pattern that can be made to expand without
-bound. Nothing hostile reaches those patterns here — electron-builder matches the globs in
-`electron-builder.yml`, which this repository writes — but the alternative npm offers is a
-downgrade to electron-builder 24, and an advisory nobody can act on is noise on the
-Security tab. **Remove the entry when electron-builder ships its own minimatch 11**, and
-check the packaged `app.asar` still holds only `out/`, `node_modules` and `package.json`
-when you do: the globs those packages match are the ones B1 was about.
-
 ## 4. Process model
 
 ```
