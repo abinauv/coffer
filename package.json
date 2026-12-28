@@ -65,12 +65,12 @@
   },
   "dependencies": {
     "@node-rs/argon2": "2.2.2",
-    "better-sqlite3-multiple-ciphers": "13.0.3",
+    "better-sqlite3-multiple-ciphers": "13.2.0",
     "decimal.js": "10.6.0",
     "electron-log": "5.4.4",
     "electron-updater": "6.8.11",
     "kysely": "0.29.9",
-    "libsodium-wrappers": "0.8.4"
+    "libsodium-wrappers": "0.9.0"
   },
   "devDependencies": {
     "@eslint/js": "9.39.5",
